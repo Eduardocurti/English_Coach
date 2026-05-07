@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#F5F0E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="English Coach">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>English Coach</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; background: #F5F0E8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+    .app { max-width: 480px; margin: 0 auto; padding: 28px 16px 40px; }
+
+    .header { margin-bottom: 24px; }
+    .logo { font-size: 11px; font-weight: 600; color: #E8621A; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+    .header h1 { font-size: 26px; font-weight: 600; color: #1A1A1A; line-height: 1.2; margin-bottom: 4px; }
+    .header p { font-size: 13px; color: #6B6560; line-height: 1.5; }
+
+    .tabs { display: flex; gap: 0; margin-bottom: 24px; background: #EDE7DC; border-radius: 12px; padding: 3px; }
+    .tab { flex: 1; font-size: 11px; padding: 8px 2px 7px; border: none; background: none; cursor: pointer; color: #6B6560; border-radius: 10px; font-family: inherit; font-weight: 400; transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1; }
+    .tab i { font-size: 17px; color: #6B6560; transition: color 0.15s; }
+    .tab.active { background: #F5F0E8; color: #1A1A1A; font-weight: 600; }
+    .tab.active i { color: #E8621A; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+    .section-label { font-size: 10px; font-weight: 600; color: #6B6560; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+
+    .level-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+    .lvl { padding: 7px 14px; border: 1px solid #E0D8CC; background: #FDFAF5; border-radius: 999px; font-size: 13px; color: #6B6560; cursor: pointer; font-family: inherit; transition: all 0.15s; display: flex; align-items: center; gap: 5px; }
+    .lvl i { font-size: 14px; color: #6B6560; transition: color 0.15s; }
+    .lvl.active { background: #E8621A; color: #F5F0E8; border-color: #E8621A; font-weight: 600; }
+    .lvl.active i { color: #F5F0E8; }
+
+    .topic-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .topic-btn { background: #FDFAF5; border: 1px solid #E0D8CC; border-radius: 14px; padding: 15px 16px; font-size: 15px; color: #1A1A1A; cursor: pointer; text-align: left; font-family: inherit; display: flex; align-items: center; gap: 13px; transition: all 0.15s; }
+    .topic-btn:active { background: #FAE8DA; border-color: #E8621A; transform: scale(0.98); }
+    .topic-btn i.ico { font-size: 21px; color: #E8621A; width: 24px; text-align: center; flex-shrink: 0; }
+    .topic-btn .arrow { margin-left: auto; font-size: 15px; color: #C0B8B0; flex-shrink: 0; }
+
+    .divider { height: 1px; background: #E0D8CC; margin: 20px 0; }
+
+    .cta-btn { width: 100%; padding: 15px; background: #E8621A; color: #F5F0E8; border: none; border-radius: 14px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.15s; }
+    .cta-btn:active { opacity: 0.85; transform: scale(0.98); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .stat { background: #FDFAF5; border: 1px solid #E0D8CC; border-radius: 14px; padding: 14px; }
+    .stat .lbl { font-size: 11px; color: #6B6560; margin-bottom: 4px; }
+    .stat .val { font-size: 22px; font-weight: 600; color: #1A1A1A; }
+    .stat .sub { font-size: 11px; color: #E8621A; margin-top: 2px; }
+
+    .streak-row { display: flex; gap: 6px; margin-bottom: 24px; }
+    .sday { flex: 1; aspect-ratio: 1; border-radius: 9px; background: #FDFAF5; border: 1px solid #E0D8CC; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6B6560; font-weight: 600; }
+    .sday.done { background: #E8621A; color: #F5F0E8; border-color: #E8621A; }
+    .sday.today { border-color: #E8621A; color: #E8621A; border-width: 2px; }
+
+    .skill-row { margin-bottom: 14px; }
+    .skill-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .skill-name { font-size: 13px; color: #1A1A1A; }
+    .skill-pct { font-size: 12px; color: #6B6560; }
+    .bar { height: 6px; background: #EDE7DC; border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #E8621A; border-radius: 3px; }
+
+    .tip-card { background: #FDFAF5; border: 1px solid #E0D8CC; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    .tip-tag { font-size: 10px; font-weight: 600; color: #E8621A; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+    .tip-tag i { font-size: 13px; }
+    .tip-text { font-size: 14px; color: #1A1A1A; line-height: 1.6; }
+
+    .fix-card { background: #FDFAF5; border: 1px solid #E0D8CC; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    .wrong-line { font-size: 14px; color: #C0392B; margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+    .right-line { font-size: 14px; color: #1E7B6E; display: flex; align-items: center; gap: 7px; }
+    .fix-note { font-size: 12px; color: #6B6560; margin-top: 8px; line-height: 1.5; padding-top: 8px; border-top: 1px solid #EDE7DC; }
+
+    .chat-box { background: #FDFAF5; border: 1px solid #E0D8CC; border-radius: 14px; padding: 16px; margin-bottom: 10px; }
+    .chat-label { font-size: 11px; font-weight: 600; color: #E8621A; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .chat-input { width: 100%; border: 1px solid #E0D8CC; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; background: #F5F0E8; color: #1A1A1A; resize: none; outline: none; }
+    .chat-input:focus { border-color: #E8621A; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo">English Coach</div>
+      <h1>Speak better,<br>every day.</h1>
+      <p>Pratique conversação, receba correções e evolua com consistência.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('practice',this)">
+        <i class="ti ti-microphone-2"></i>Praticar
+      </button>
+      <button class="tab" onclick="switchTab('progress',this)">
+        <i class="ti ti-chart-line"></i>Progresso
+      </button>
+      <button class="tab" onclick="switchTab('tips',this)">
+        <i class="ti ti-bulb"></i>Dicas
+      </button>
+      <button class="tab" onclick="switchTab('fixes',this)">
+        <i class="ti ti-alert-circle"></i>Erros
+      </button>
+    </div>
+
+    <div id="tab-practice" class="section active">
+      <p class="section-label">Seu nível</p>
+      <div class="level-row">
+        <button class="lvl" onclick="setLevel(this)"><i class="ti ti-seedling"></i>Básico</button>
+        <button class="lvl active" onclick="setLevel(this)"><i class="ti ti-flame"></i>Intermediário</button>
+        <button class="lvl" onclick="setLevel(this)"><i class="ti ti-rocket"></i>Avançado</button>
+      </div>
+      <p class="section-label">Escolha um tema</p>
+      <div class="topic-list">
+        <button class="topic-btn" onclick="go('Daily life & routines')"><i class="ti ti-sun ico"></i>Vida cotidiana<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Travel & tourism')"><i class="ti ti-plane ico"></i>Viagem & turismo<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Work & career')"><i class="ti ti-briefcase ico"></i>Trabalho & carreira<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Food & restaurants')"><i class="ti ti-tools-kitchen-2 ico"></i>Comida & restaurantes<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Technology & AI')"><i class="ti ti-device-laptop ico"></i>Tecnologia & IA<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Movies & pop culture')"><i class="ti ti-device-tv ico"></i>Filmes & cultura pop<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Sports & hobbies')"><i class="ti ti-trophy ico"></i>Esportes & hobbies<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+        <button class="topic-btn" onclick="go('Random surprise topic')"><i class="ti ti-dice-3 ico"></i>Surpresa!<span class="arrow"><i class="ti ti-chevron-right"></i></span></button>
+      </div>
+      <div class="divider"></div>
+      <button class="cta-btn" onclick="go('Free conversation — choose any interesting topic')">
+        <i class="ti ti-messages"></i>Conversa livre
+      </button>
+    </div>
+
+    <div id="tab-progress" class="section">
+      <div class="stats-grid">
+        <div class="stat"><div class="lbl">Sequência</div><div class="val" id="streak-val">0 dias</div><div class="sub" id="streak-sub">Comece hoje!</div></div>
+        <div class="stat"><div class="lbl">Sessões</div><div class="val" id="sessions-val">0</div><div class="sub">Total</div></div>
+        <div class="stat"><div class="lbl">Tópicos</div><div class="val" id="topics-val">0</div><div class="sub">Explorados</div></div>
+        <div class="stat"><div class="lbl">Nível atual</div><div class="val" id="level-val">B1</div><div class="sub" id="level-sub">Intermediário</div></div>
+      </div>
+      <p class="section-label">Esta semana</p>
+      <div class="streak-row" id="week-row"></div>
+      <div class="divider"></div>
+      <p class="section-label">Habilidades</p>
+      <div class="skill-row"><div class="skill-top"><span class="skill-name">Vocabulário</span><span class="skill-pct">—</span></div><div class="bar"><div class="bar-fill" style="width:0%"></div></div></div>
+      <div class="skill-row"><div class="skill-top"><span class="skill-name">Gramática</span><span class="skill-pct">—</span></div><div class="bar"><div class="bar-fill" style="width:0%"></div></div></div>
+      <div class="skill-row"><div class="skill-top"><span class="skill-name">Fluência</span><span class="skill-pct">—</span></div><div class="bar"><div class="bar-fill" style="width:0%"></div></div></div>
+      <div class="skill-row"><div class="skill-top"><span class="skill-name">Pronúncia</span><span class="skill-pct">—</span></div><div class="bar"><div class="bar-fill" style="width:0%"></div></div></div>
+      <p style="font-size:12px;color:#6B6560;margin-top:8px;line-height:1.5;">As habilidades são atualizadas conforme você pratica e recebe feedback nas sessões.</p>
+    </div>
+
+    <div id="tab-tips" class="section">
+      <div class="tip-card"><div class="tip-tag"><i class="ti ti-microphone"></i>Pronúncia do dia</div><div class="tip-text">O som <strong>TH</strong> (/θ/) não existe em português. Coloque a língua levemente entre os dentes: "think", "three", "through". Não troque por /t/ ou /d/.</div></div>
+      <div class="tip-card"><div class="tip-tag"><i class="ti ti-bulb"></i>Fluência</div><div class="tip-text">Não traduza do português mentalmente — tente pensar direto em inglês. Comece com frases simples: "I want...", "Can I...?", "What is...?"</div></div>
+      <div class="tip-card"><div class="tip-tag"><i class="ti ti-repeat"></i>Hábito diário</div><div class="tip-text">Leia em voz alta por 5 minutos todo dia — uma notícia, uma receita, qualquer coisa. Sua boca precisa criar memória muscular para os sons.</div></div>
+      <div class="tip-card"><div class="tip-tag"><i class="ti ti-volume"></i>Erro comum de brasileiro</div><div class="tip-text">Brasileiros costumam adicionar um "i" antes de "st" ou "sp" — "ischool" em vez de "school". Pratique: school, speak, stop, street.</div></div>
+      <div class="tip-card"><div class="tip-tag"><i class="ti ti-clock"></i>Consistência</div><div class="tip-text">15 minutos por dia todos os dias supera 2 horas no fim de semana. A frequência é mais importante que a duração — crie o hábito antes de aumentar o tempo.</div></div>
+    </div>
+
+    <div id="tab-fixes" class="section">
+      <p style="font-size:13px;color:#6B6560;margin-bottom:14px;line-height:1.5;">Erros frequentes de falantes de português — estude para não repetir.</p>
+      <div class="fix-card">
+        <div class="wrong-line"><i class="ti ti-x" style="font-size:14px"></i>"I have 20 years"</div>
+        <div class="right-line"><i class="ti ti-check" style="font-size:14px"></i>"I am 20 years old"</div>
+        <div class="fix-note">Em inglês, idade usa o verbo "to be", não "to have" como em português.</div>
+      </div>
+      <div class="fix-card">
+        <div class="wrong-line"><i class="ti ti-x" style="font-size:14px"></i>"She don't like it"</div>
+        <div class="right-line"><i class="ti ti-check" style="font-size:14px"></i>"She doesn't like it"</div>
+        <div class="fix-note">3ª pessoa do singular (he/she/it) exige "doesn't" na negativa.</div>
+      </div>
+      <div class="fix-card">
+        <div class="wrong-line"><i class="ti ti-x" style="font-size:14px"></i>"I am agree"</div>
+        <div class="right-line"><i class="ti ti-check" style="font-size:14px"></i>"I agree"</div>
+        <div class="fix-note">"Agree" já é um verbo — não precisa do "am". Igual a "I understand", "I disagree".</div>
+      </div>
+      <div class="fix-card">
+        <div class="wrong-line"><i class="ti ti-x" style="font-size:14px"></i>"I didn't went"</div>
+        <div class="right-line"><i class="ti ti-check" style="font-size:14px"></i>"I didn't go"</div>
+        <div class="fix-note">Após "did/didn't", o verbo sempre fica no infinitivo, nunca no passado.</div>
+      </div>
+      <div class="fix-card">
+        <div class="wrong-line"><i class="ti ti-x" style="font-size:14px"></i>"Depends of you"</div>
+        <div class="right-line"><i class="ti ti-check" style="font-size:14px"></i>"It depends on you"</div>
+        <div class="fix-note">"Depend" usa a preposição "on", não "of". E em inglês precisa do sujeito "it".</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Estado do app
+    const state = JSON.parse(localStorage.getItem('ec_state') || '{}');
+    state.sessions = state.sessions || 0;
+    state.topics = state.topics || [];
+    state.days = state.days || [];
+    state.level = state.level || 'Intermediário';
+
+    function save() { localStorage.setItem('ec_state', JSON.stringify(state)); }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+      if (name === 'progress') renderProgress();
+    }
+
+    function setLevel(btn) {
+      document.querySelectorAll('.lvl').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.level = btn.textContent.trim();
+      save();
+    }
+
+    function getLevel() { return document.querySelector('.lvl.active')?.textContent.trim() || 'Intermediário'; }
+
+    function go(topic) {
+      const today = new Date().toISOString().split('T')[0];
+      state.sessions++;
+      if (!state.days.includes(today)) state.days.push(today);
+      if (!state.topics.includes(topic)) state.topics.push(topic);
+      save();
+
+      const level = getLevel();
+      const url = `https://claude.ai/new?q=${encodeURIComponent(
+        `Vamos começar uma sessão de prática de conversação em inglês. Meu nível é ${level}. O tema de hoje é: "${topic}". Por favor: 1) Inicie a conversa de forma natural em inglês sobre este tema; 2) Após cada resposta minha, continue a conversa E corrija gentilmente qualquer erro de gramática ou vocabulário, mostrando o que eu disse e a versão correta com breve explicação; 3) Dê dicas de pronúncia quando relevante. Vamos começar!`
+      )}`;
+      window.open(url, '_blank');
+    }
+
+    function renderProgress() {
+      document.getElementById('sessions-val').textContent = state.sessions;
+      document.getElementById('topics-val').textContent = state.topics.length;
+
+      const lvlMap = { 'Básico': 'A1–A2', 'Intermediário': 'B1–B2', 'Avançado': 'C1–C2' };
+      document.getElementById('level-val').textContent = lvlMap[state.level] || 'B1–B2';
+      document.getElementById('level-sub').textContent = state.level;
+
+      // Streak
+      const today = new Date();
+      let streak = 0;
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(today); d.setDate(d.getDate() - i);
+        if (state.days.includes(d.toISOString().split('T')[0])) streak++;
+        else break;
+      }
+      document.getElementById('streak-val').textContent = streak + (streak === 1 ? ' dia' : ' dias');
+      document.getElementById('streak-sub').textContent = streak > 0 ? 'Continue assim!' : 'Comece hoje!';
+
+      // Week row
+      const days = ['D','S','T','Q','Q','S','S'];
+      const row = document.getElementById('week-row');
+      row.innerHTML = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today); d.setDate(d.getDate() - i);
+        const key = d.toISOString().split('T')[0];
+        const done = state.days.includes(key);
+        const isToday = i === 0;
+        const div = document.createElement('div');
+        div.className = 'sday' + (done ? ' done' : '') + (isToday && !done ? ' today' : '');
+        div.textContent = days[d.getDay()];
+        row.appendChild(div);
+      }
+    }
+
+    // Restore level
+    document.querySelectorAll('.lvl').forEach(b => {
+      if (b.textContent.trim() === state.level) {
+        document.querySelectorAll('.lvl').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      }
+    });
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
